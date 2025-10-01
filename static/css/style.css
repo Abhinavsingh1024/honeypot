@@ -1,0 +1,252 @@
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0px;
+    padding: 0px;
+    width: 100vw;
+    height: 100vh;
+    background: url("../images/back.jpg") no-repeat center center/cover; /* Replace 'your-colorful-image.jpg' with your image file */
+    background-size: cover;
+    background-attachment: fixed;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: sticky;
+}
+
+.form-container
+{
+padding: 10px;
+width: 100%;
+height: auto;
+margin-bottom: 0px;
+}
+
+.navbar {
+
+    width: 100%;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.3);
+    justify-content: space-between; /* Distribute space to push items to ends */
+}
+
+.nav-links {
+    display: flex; /* To potentially control spacing between links */
+    list-style: none; /* Remove bullet points from the list */
+    padding: 0;
+    margin: 0; /* Remove default margins */
+    gap: 10px; /* Space between the list items */
+}
+
+.nav-links-container { /* New container for logo and nav links */
+    display: flex;
+    align-items: center; /* Vertically align logo and links */
+    gap: 20px; /* Space between logo and links */
+}
+
+.nav-links li {
+    margin: 0 15px;
+}
+
+.nav-links a {
+    float:left;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    font-size:20px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #00ffcc; /* Neon Cyan on hover */
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 10px;
+    width: 90%;
+    max-width: 800px;
+}
+
+.hero h1 {
+    color: #f39c12; /* Gold color for heading */
+}
+
+.hero p {
+    color: #ecf0f1; /* Light gray for the paragraph */
+}
+
+.logo {
+width: 50px;
+display: block;
+margin:10px;
+height:auto;
+}
+
+.cta-button {
+    padding: 12px 24px;
+    font-size: 18px;
+    color: white;
+    background: #FFAC1C;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.3s;
+}
+
+.cta-button:hover {
+    background: #CD7F32;
+}
+
+.login-section {
+    max-width: 30%;
+    margin: 20px auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.login-section h2 {
+    font-size:25;
+    color:#FF0000;/* Red for the section title */
+}
+
+.login-form input {
+    width: 80%;
+    padding: 10px;
+    box-sizing: border-box;
+    margin:15px;
+    border: 1px solid #bdc3c7; /* Light gray border */
+    border-radius: 5px;
+    font-size: 20px;
+    background-color: #F0EAD6;  /* Eggshell color */
+    color: black;
+}
+
+.login-form button {
+    width: 100px;
+    margin: 15px;
+    padding: 5px;
+    height: 30%;
+    background-color: #FFAC1C;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-form button:hover {
+    background: #CD7F32;
+}
+
+footer {
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    color: #ecf0f1; /* Light gray text for footer */
+    margin-top: auto;
+}
+
+footer p {
+    margin: 0;
+}
+
+.form-toggle-buttons {
+    /* float: inline-end; Remove float when using flexbox for alignment */
+    margin-top: 0; /* Adjust as needed */
+    display: flex;
+    gap: 20px;
+}
+
+.form-toggle-buttons button {
+    min-width:10px;
+    padding: 8px 20px;
+    background-color: #FFAC1C;
+    border: none;
+    border-radius: 6px;
+    margin: 10px;
+    color: black;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-toggle-buttons button:hover {
+    background-color: #CD7F32;
+}
+
+.hidden {
+    display: none;
+}
+.dashboard-container {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.logout-btn {
+    padding: 8px 16px;
+    background-color: #f44336;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.dashboard-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 20px;
+}
+
+.chart-container {
+    height: 400px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logs-container {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #f8f9fa;
+    font-weight: 600;
+}
+
+tr:hover {
+    background-color: #f5f5f5;
+}

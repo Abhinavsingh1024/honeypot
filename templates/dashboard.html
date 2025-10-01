@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honeypot Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('{{ url_for("static", filename="images/back.jpg") }}') no-repeat center center fixed;
+            background-size: cover;
+            height: 100vh;
+            color: black;
+        }
+
+        .dashboard-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            color: #333333;
+            text-align: center;
+            background-color: rgba(117, 117, 117, 0);
+        }
+
+        .logout-btn {
+            padding: 8px 20px;
+            background-color: #f44336;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            margin-right: 40px;
+        }
+
+        .dashboard-content {
+            display: flex;
+            width: 100%;
+            height: calc(100vh - 80px);
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .chart-container {
+            width: 50%;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background-color: rgba(0, 0, 0, 0.05);
+            margin-right: 20px;
+        }
+
+        .ip-list-container {
+            width: 50%;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background-color: rgba(0, 0, 0, 0.152);
+            overflow-y: auto;
+        }
+
+        .welcome-message {
+            font-size: 24px;
+            color: #333;
+            margin: 0;
+            margin-left: 40px;
+            font-weight: bold;
+        }
+
+        .ip-list-title {
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .ip-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .ip-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            border-left: 4px solid #36A2EB;
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+        }
+
+        .ip-address {
+            font-weight: bold;
+            color: #000;
+        }
+
+        .ip-time {
+            color: #333;
+            font-size: 0.9em;
+        }
+        .logo {
+width: 50px;
+display: block;
+margin:10px;
+height:auto;
+}
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-header">
+        <img src="{{ url_for('static', filename='images/icon.jpg') }}" alt="logo" class="logo">
+        <h1 class="welcome-message">Welcome {{ username }}</h1>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+
+    <div class="dashboard-content">
+        <div class="chart-container">
+            <canvas id="attackChart"></canvas>
+        </div>
+
+        <div class="ip-list-container">
+            <div class="ip-list-title">Attack Distribution and Real-time Analysis</div>
+            <div class="ip-subtitle">Recent Attacker IP Addresses</div>
+            <ul class="ip-list" id="ipList">
+                <!-- IP addresses will be populated here by JavaScript -->
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Initialize chart
+        const ctx = document.getElementById('attackChart').getContext('2d');
+        const attackChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: ['Port Scan', 'SQL Injection', 'DDoS', 'Unknown'],
+                datasets: [{
+                    data: [0, 0, 0, 0],
+                    backgroundColor: [
+                        '#FF6384',
+                        '#36A2EB',
+                        '#FFCE56',
+                        '#4BC0C0'
+                    ],
+                    borderWidth: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            font: {
+                                size: 18,
+                                weight: 'bold',
+                                color: '#000'
+                            },
+                            padding: 20
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Attack Types Distribution',
+                        font: {
+                            size: 28,
+                            weight: 'bold'
+                        },
+                        color: '#000',
+                        padding: {
+                            top: 20,
+                            bottom: 30
+                        }
+                    }
+                }
+            }
+        });
+
+        // Function to update IP list
+        function updateIpList() {
+            fetch('/api/logs/recent-ips')
+                .then(response => response.json())
+                .then(data => {
+                    const ipList = document.getElementById('ipList');
+                    ipList.innerHTML = '';
+                    
+                    data.ips.forEach(entry => {
+                        const li = document.createElement('li');
+                        li.className = 'ip-item';
+                        
+                        const ipSpan = document.createElement('span');
+                        ipSpan.className = 'ip-address';
+                        ipSpan.textContent = entry.ip;
+                        
+                        const timeSpan = document.createElement('span');
+                        timeSpan.className = 'ip-time';
+                        timeSpan.textContent = new Date(entry.timestamp * 1000).toLocaleString();
+                        
+                        li.appendChild(ipSpan);
+                        li.appendChild(timeSpan);
+                        ipList.appendChild(li);
+                    });
+                });
+        }
+
+        // Function to update chart data
+        function updateChartData() {
+            fetch('/api/logs/count-by-type')
+                .then(response => response.json())
+                .then(data => {
+                    attackChart.data.datasets[0].data = [
+                        data.port_scan || 0,
+                        data.sql_injection || 0,
+                        data.ddos || 0,
+                        data.unknown || 0
+                    ];
+                    attackChart.update();
+                });
+        }
+
+        // Initial data load
+        updateChartData();
+        updateIpList();
+
+        // Update data every 3 seconds
+        setInterval(() => {
+            updateChartData();
+            updateIpList();
+        }, 3000);
+    </script>
+</body>
+</html>
